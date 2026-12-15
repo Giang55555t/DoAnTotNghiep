@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demo Shop Tối Thiểu</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 32px auto; line-height: 1.5; }
+    .box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; display: grid; gap: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { padding: 8px 12px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Cửa hàng mẫu (mô phỏng lỗi)</h2>
+  <p>Mở DevTools Console (F12) để xem JSON phiên do Recorder SDK ghi nhận.</p>
+
+  <div class="box">
+    <div>
+      Sản phẩm: <strong>Áo thun mẫu</strong> — Số lượng trong giỏ:
+      <strong id="cart-qty" data-testid="cart-qty">0</strong>
+    </div>
+    <button type="button" data-testid="add-to-cart-btn" id="add-btn">Thêm vào giỏ</button>
+
+    <div>
+      <label for="coupon-input">Mã giảm giá</label>
+      <input id="coupon-input" type="text" placeholder="Ví dụ: SALE10" />
+    </div>
+
+    <div>
+      <label for="password-input">Mật khẩu xác nhận</label>
+      <input id="password-input" type="password" placeholder="Sẽ bị SDK che" />
+    </div>
+
+    <div>
+      <button type="button" id="goto-checkout-btn" data-testid="goto-checkout-btn">
+        Chuyển bước thanh toán
+      </button>
+      <button type="button" id="checkout-btn" data-testid="checkout-btn">Thanh toán</button>
+    </div>
+    <div id="status-msg" role="status"></div>
+  </div>
+
+  <!-- Nạp Recorder SDK tối thiểu (đã biên dịch từ recorder-sdk.ts) -->
+  <script src="/recorder-sdk.js"></script>
+  <script>
+    let qty = 0;
+    const qtyEl = document.getElementById('cart-qty');
+    const statusEl = document.getElementById('status-msg');
+
+    document.getElementById('add-btn').addEventListener('click', () => {
+      qty += 1;
+      qtyEl.textContent = String(qty);
+      statusEl.textContent = 'Đã thêm sản phẩm vào giỏ.';
+    });
+
+    document.getElementById('goto-checkout-btn').addEventListener('click', () => {
+      // Giả lập điều hướng SPA để kiểm tra SDK bắt sự kiện navigate
+      history.pushState({}, '', '/checkout');
+      statusEl.textContent = 'Đang ở bước thanh toán.';
+    });
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      // Lỗi JavaScript cố ý: đọc thuộc tính từ biến undefined
+      const donHang = undefined;
+      statusEl.textContent = String(donHang.total);
+    });
+  </script>
+</body>
+</html>
