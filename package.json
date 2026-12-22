@@ -11,14 +11,26 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build -w @bug-repro/shared && npm run build -w @bug-repro/demo-shop -w @bug-repro/sdk -w @bug-repro/normalizer -w @bug-repro/codegen -w @bug-repro/api -w @bug-repro/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "pretest": "npm run build -w @bug-repro/shared",
+    "pretypecheck": "npm run build -w @bug-repro/shared",
+    "start": "npm run build && node scripts/serve.mjs",
+    "verify": "npm run build && npm run typecheck && npm test && node scripts/e2e.mjs",
+    "demo": "playwright install chromium && npm run build && node scripts/serve.mjs --sample",
+    "setup": "npm ci && npm run demo",
+    "test:postgres": "node scripts/postgres-test.mjs",
+    "verify:postgres": "node scripts/postgres-test.mjs --verify",
+    "experiment": "npm run build && node scripts/experiments/run.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0",
     "vitest": "^3.0.0"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "16.16.0-beta.19"
   }
 }

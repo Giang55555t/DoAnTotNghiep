@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#18273a;font:15px/1.55 system-ui,sans-serif}
+header,.row,.item{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{padding:18px 5%;background:#13243b;color:white}
+header b{font-size:21px}header a{margin-left:auto;color:#8de5cd}
+a,small,strong{color:#006a60;font-weight:650}
+main{display:grid;grid-template-columns:285px minmax(0,1fr);gap:24px;max-width:1260px;padding:30px 4%;margin:auto;align-items:start}
+article,aside{background:white;border:1px solid #dde3ec;border-radius:14px;padding:24px;overflow-wrap:anywhere}
+aside{padding:16px}
+aside .row{justify-content:space-between}
+h2,h3{margin:8px 0 14px}
+section{margin-top:26px}
+button{border:0;border-radius:8px;font:inherit;font-weight:600;padding:10px 16px;background:#006a60;color:white;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button:hover{filter:brightness(.93)}
+.light,.session[aria-pressed=true]{background:#dff4ee;color:#00584e}
+.light{padding:8px 12px}
+.session{display:block;text-align:left;width:100%;margin-top:8px;background:#f5f7fb;color:inherit}
+.session span,time{display:block;font-weight:400;color:#536275;font-size:14px}
+.item{border-top:1px solid #e6eaf2;padding:11px 0}
+.item b{min-width:98px}
+.issue,[role=alert]{background:#fff2ee;color:#923622;border-radius:8px;padding:12px;margin-bottom:8px}
+pre{overflow:auto;background:#13243b;color:#d7ebf9;border-radius:10px;padding:18px;line-height:1.7}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:12px}aside{max-height:230px;overflow:auto}article{padding:16px}}
+fieldset{min-width:0;margin:0 0 18px;padding:12px 16px 16px;background:#f5f7fb;border:1px solid #dde3ec;border-radius:10px}
+legend,fieldset label{font-weight:600}
+fieldset p{margin:0 0 10px;color:#536275;font-size:14px}
+fieldset label{flex:1 1 210px;min-width:0}
+fieldset input{display:block;width:100%;margin-top:4px;padding:8px 10px;border:1px solid #abb8c9;border-radius:6px;font:inherit}
+fieldset input:focus{outline:2px solid #006a60}
+.item details{width:100%;min-width:0}
+.item summary{cursor:pointer;color:#334762}
+.business-checks{padding:0;list-style:none}
+.business-checks li{border-radius:8px;padding:10px 14px;margin:6px 0}
+.business-checks .passed{background:#e2f6ef;color:#00584e}
+.business-checks .failed{background:#fff2ee;color:#923622}

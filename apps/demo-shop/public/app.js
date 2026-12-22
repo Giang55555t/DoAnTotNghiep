@@ -437,6 +437,9 @@ function bindRouteHandlers(route) {
       });
       if (!res.ok) {
         state.lastError = res.data.error || 'Không áp dụng được mã giảm giá.';
+        if (code.trim().toUpperCase() === 'SAVE20' && state.cart.subtotal >= 300000 && res.status === 400) {
+          window.dispatchEvent(new CustomEvent('demo-business-error', {detail: state.lastError}));
+        }
       } else {
         state.cart = res.data.cart;
         showNotice('Đã áp dụng mã giảm giá.');

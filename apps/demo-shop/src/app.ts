@@ -3,6 +3,8 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import { DEMO_APP_VERSION, DemoShopStore, type ShopMode } from './store.js';
 
 const STATIC_FILES = new Map<string, { url: URL; contentType: string }>([
+  ['/assets/sdk.js', { url: new URL('../../../packages/sdk/dist/browser.js', import.meta.url), contentType: 'text/javascript; charset=utf-8' }],
+  ['/assets/record.js', { url: new URL('../public/record.js', import.meta.url), contentType: 'text/javascript; charset=utf-8' }],
   ['/assets/styles.css', { url: new URL('../public/styles.css', import.meta.url), contentType: 'text/css; charset=utf-8' }],
   ['/assets/app.js', { url: new URL('../public/app.js', import.meta.url), contentType: 'application/javascript; charset=utf-8' }]
 ]);
@@ -31,6 +33,7 @@ const HTML_PAGE = `<!doctype html>
     </nav>
   </header>
 
+  <!-- recorder -->
   <main class="container">
     <p class="disclaimer">
       Website mẫu mô phỏng phục vụ đồ án (dữ liệu giả lập, không thực hiện thanh toán thật).
@@ -91,7 +94,16 @@ function parseMode(value: unknown): ShopMode | undefined {
 export function createDemoShopServer(initialMode: ShopMode = 'buggy'): {
   server: Server;
   store: DemoShopStore;
+  setRecorderEndpoints: (endpoints: {api: string; web: string}) => void;
 } {
+  let controls = '';
+  function setRecorderEndpoints({api, web}: {api: string; web: string}) {
+    controls = `<aside data-recorder-ignore class="record-bar">
+      <button id="record" data-endpoint="${api}/api/sessions" data-version="${DEMO_APP_VERSION}">Bắt đầu ghi</button>
+      <span id="record-status" role="status"></span>
+      <a id="sessions" href="${web}/">Xem phiên ghi</a>
+    </aside><script src="/assets/sdk.js"></script><script src="/assets/record.js"></script>`;
+  }
   const store = new DemoShopStore(initialMode);
 
   const server = createServer(async (req, res) => {
@@ -267,7 +279,7 @@ export function createDemoShopServer(initialMode: ShopMode = 'buggy'): {
 
         if (PAGE_ROUTES.has(pathname)) {
           res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-          res.end(HTML_PAGE);
+          res.end(HTML_PAGE.replace('<!-- recorder -->', controls));
           return;
         }
       }
@@ -278,5 +290,5 @@ export function createDemoShopServer(initialMode: ShopMode = 'buggy'): {
     }
   });
 
-  return { server, store };
+  return { server, store, setRecorderEndpoints };
 }

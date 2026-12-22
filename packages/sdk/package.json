@@ -1,0 +1,14 @@
+{
+  "name": "@bug-repro/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild src/index.ts --bundle --platform=browser --format=iife --global-name=BugRecorder --outfile=dist/browser.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": { "@bug-repro/shared": "0.1.0" },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

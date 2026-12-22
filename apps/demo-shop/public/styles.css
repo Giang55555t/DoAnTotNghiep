@@ -203,3 +203,6 @@ td {
   font-size: 0.85rem;
   color: #475569;
 }
+.record-bar { display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 24px; background:#e0f2fe; }
+.record-bar a { margin-left:auto; color:#164e63; }
+.record-bar button[aria-pressed=true] { background:#b91c1c; }
