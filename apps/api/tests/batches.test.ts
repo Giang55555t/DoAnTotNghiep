@@ -19,6 +19,9 @@ it('limits pending uploads and frees stale parts', () => {
   const part = {uploadId:randomUUID(),index:0,total:2,chunk:'['};
   for (let i=0;i<8;i++) buffer.append({...part,uploadId:randomUUID()});
   expect(() => buffer.append(part)).toThrow(/Too many/);
+  // Another client still has room and cannot touch transfers it did not start.
+  expect(buffer.append(part, 'other')).toBeUndefined();
+  expect(() => buffer.append({...part,index:1}, 'third')).toThrow(/Restart/);
   buffer.expire(Date.now()+61000);
   expect(buffer.append(part)).toBeUndefined();
   expect(() => buffer.append({...part,index:1,chunk:'?'})).toThrow(/Invalid session JSON/);

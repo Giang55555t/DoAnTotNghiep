@@ -114,3 +114,22 @@ it('preserves a reload of the same URL even inside the debounce window', () => {
   ));
   expect(ir.steps).toHaveLength(2);
 });
+
+it('separates parameters by field but reuses them for the same field', () => {
+  const field = (seq: number, value: string) => action(seq, { type: 'fill', isMasked: true, paramKey: 'PASSWORD',
+    candidates: [{ strategy: 'label', value, matchCount: 1 }] });
+  const ir = normalizeSession(session(field(1, 'old'), field(2, 'new'), action(3), field(4, 'old'),
+    action(5, { type: 'fill', isMasked: true, paramKey: 'PATH' })));
+  expect(ir.steps.map(step => step.paramKey)).toEqual(['PASSWORD', 'PASSWORD_2', undefined, 'PASSWORD', 'INPUT']);
+  expect(ir.requiredParams).toEqual(['PASSWORD', 'PASSWORD_2', 'INPUT']);
+  expect(ir.viewport).toEqual({ width: 1200, height: 800 });
+});
+
+it('keeps repeated keys and flags keys it cannot place', () => {
+  const press = (seq: number, value: string, matchCount = 1) => action(seq, { type: 'press', value, ts: 1000 + seq,
+    candidates: [{ strategy: 'css', value: 'div', matchCount }] });
+  const steps = normalizeSession(session(press(1, 'ArrowDown'), press(2, 'ArrowDown'), press(3, 'Escape', 5),
+    press(4, 'Enter', 5), press(5, 'rm -rf'))).steps;
+  expect(steps.map(step => step.status)).toEqual(['ready', 'ready', 'ready', 'needs_input', 'needs_input']);
+  expect(steps[2]?.locator).toBeUndefined();
+});

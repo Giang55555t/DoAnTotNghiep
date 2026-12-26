@@ -42,7 +42,9 @@ export function observeNetwork(signal: AbortSignal, latest: () => string | undef
     const meta = requests.get(this);
     if (meta) {
       const done = request(meta.method, meta.url);
-      this.addEventListener('loadend', () => done(this.status), { once: true, signal });
+      let cancelled = false;
+      this.addEventListener('abort', () => { cancelled = true; }, { once: true, signal });
+      this.addEventListener('loadend', () => { if (!cancelled) done(this.status); }, { once: true, signal });
     }
     send.call(this, body);
   };
@@ -55,9 +57,9 @@ export function observeNetwork(signal: AbortSignal, latest: () => string | undef
   }, { once: true });
 }
 
-export async function upload(endpoint: string, body: string) {
+export async function upload(endpoint: string, body: string, ingestKey?: string) {
   if (body.length <= 65536 || !endpoint.endsWith('/api/sessions')) {
-    await post(endpoint, body);
+    await post(endpoint, body, ingestKey);
     return;
   }
 
@@ -75,7 +77,7 @@ export async function upload(endpoint: string, body: string) {
     for (const [index, chunk] of chunks.entries()) {
       const status = await post(endpoint + '/batches', JSON.stringify({
         uploadId, index, total: chunks.length, chunk
-      }), true);
+      }), ingestKey, true);
       if (status === 410) { restart = true; break; }
       if (index === chunks.length - 1 ? status !== 200 && status !== 201 : status !== 202) {
         throw new Error('Unexpected batch acknowledgement');
@@ -86,12 +88,13 @@ export async function upload(endpoint: string, body: string) {
   throw new Error('Recorder transfer expired');
 }
 
-async function post(endpoint: string, body: string, batch = false) {
+async function post(endpoint: string, body: string, ingestKey?: string, batch = false) {
   for (let attempt = 0; ; attempt++) {
     let response: Response | undefined;
     try {
       response = await window.fetch(endpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
+        method: 'POST', body,
+        headers: { 'Content-Type': 'application/json', ...(ingestKey ? { 'X-Ingest-Key': ingestKey } : {}) },
         signal: AbortSignal.timeout(10000)
       });
     } catch (error) {

@@ -11,6 +11,8 @@ export function resolveParams(ir, params) {
   }
   const missingParams = [...required].filter(key => !values.has(key));
   const runnable = ir.steps.every(step => {
+    // Unsupported steps are skipped and limit what the run may conclude.
+    if (step.type === 'unsupported') return true;
     if (!step.paramKey) return step.status === 'ready';
     return step.status === 'needs_input' && step.locator?.unique === true &&
       ['fill', 'select'].includes(step.type) && values.has(step.paramKey);

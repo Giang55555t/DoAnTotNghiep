@@ -20,6 +20,7 @@ const VALID_EVENT_TYPES = new Set<EventType>([
   'fill',
   'select',
   'check',
+  'press',
   'navigate',
   'unsupported'
 ]);

@@ -193,7 +193,7 @@ export interface SessionIr {
 
 - **Ánh xạ `<loc>`:** `testid` → `page.getByTestId(...)`; `role` → `page.getByRole(..., { name: ... })`; `label` → `page.getByLabel(...)`; `id` → `page.locator('#...')` (thoát ký tự CSS đặc biệt); `css` → `page.locator(...)`.
 - **Thoát ký tự:** Mọi chuỗi chèn vào mã đều đi qua bộ mã hóa JSON chuẩn để tránh vỡ dấu nháy, xuống dòng hoặc chèn mã tùy ý.
-- **Tham số hóa dữ liệu nhạy cảm:** Không ghi giá trị gốc; xuất `const <paramKey> = process.env.<paramKey> ?? '';` và đánh dấu `TODO: cung cấp giá trị thử nghiệm`. Không tự sinh assertion nghiệp vụ hoàn chỉnh; chỉ xuất chú thích dấu hiệu lỗi gốc để bộ thực thi đối chiếu.
+- **Tham số hóa dữ liệu nhạy cảm:** Không ghi giá trị gốc; xuất `const <paramKey> = process.env.<paramKey> ?? '';` và đánh dấu `TODO: cung cấp giá trị thử nghiệm`. Không tự sinh assertion nghiệp vụ hoàn chỉnh. Từ ngày 26/12/2026, mã xuất ra có `expect` xác nhận lỗi gốc không còn (lỗi trang và phản hồi HTTP), kèm `TODO` cho kết quả nghiệp vụ mong đợi.
 
 ---
 
@@ -394,3 +394,11 @@ bug-repro-recorder/
 1. **Che dữ liệu làm mất lỗi phụ thuộc đầu vào:** Thay giá trị nhạy cảm bằng `paramKey`, yêu cầu cung cấp dữ liệu thử khi chạy lại và ghi nhận là giới hạn.
 2. **Locator không ổn định / không duy nhất:** Chấm điểm theo thứ tự ưu tiên, hạ `confidence` và gắn `needs_input` để người dùng xác nhận thay vì tự chọn bừa.
 3. **Thực thi mã chỉnh sửa gây rủi ro an toàn:** Chạy trong môi trường cô lập, áp dụng timeout, chỉ cho phép URL trong allowlist và không chạm dữ liệu sản xuất.
+
+## Thay đổi so với đặc tả ban đầu (26/12/2026)
+
+- **Sự kiện:** thêm loại `press` cho phím điều khiển và phím tắt, ánh xạ sang `press(...)`. Ô `contenteditable` được ghi như `fill`.
+- **Che dữ liệu:** mọi ô gõ chữ được che, trừ ô được cho phép bằng `isMasked: false`. Các ô khác nhau dùng tham số khác nhau, ví dụ `PASSWORD` và `PASSWORD_2`.
+- **Đối chiếu lỗi:** thay cho quy tắc "khớp bất kỳ dấu hiệu nào" ở mục 8, lượt chạy phải khớp lỗi chính do người dùng chọn. Nếu chưa chọn thì phải khớp tất cả, khớp một phần cho kết quả `inconclusive`.
+- **IR:** có thêm `viewport` để chạy lại đúng kích thước màn hình.
+- **Lưu trữ:** thay cho 7 bảng ở mục 9, mỗi phiên là một hàng JSONB bất biến. Tài khoản, lịch sử chạy, lỗi chính và bản mã đã sửa nằm trong tệp.

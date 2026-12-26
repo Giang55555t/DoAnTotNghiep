@@ -1,0 +1,23 @@
+# docker compose -f compose.yml -f compose.tls.yml up -d
+# Caddy obtains certificates automatically once the three domains point to this host.
+services:
+  app:
+    environment:
+      PUBLIC_WEB_URL: https://${WEB_DOMAIN:?Set WEB_DOMAIN in .env}
+      PUBLIC_API_URL: https://${API_DOMAIN:?Set API_DOMAIN in .env}
+      PUBLIC_SHOP_URL: https://${SHOP_DOMAIN:?Set SHOP_DOMAIN in .env}
+      TRUST_PROXY: "on"
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN}
+      API_DOMAIN: ${API_DOMAIN}
+      SHOP_DOMAIN: ${SHOP_DOMAIN}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+volumes:
+  caddy-data:

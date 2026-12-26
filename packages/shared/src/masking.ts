@@ -35,6 +35,33 @@ const FIELD_KEYWORD_RULES: ReadonlyArray<{ pattern: RegExp; paramKey: string }> 
   }
 ];
 
+// These rules only choose a readable parameter name. Typed text is masked with or without a match.
+const PERSONAL_RULES: ReadonlyArray<{ pattern: RegExp; paramKey: string }> = [
+  { pattern: /e-?mail/i, paramKey: 'EMAIL' },
+  { pattern: /(?:phone|mobile|\btel\b|dien[\s_-]?thoai|\bsdt\b)/i, paramKey: 'PHONE' },
+  { pattern: /(?:user[\s_-]?name|login|ten[\s_-]?dang[\s_-]?nhap|tai[\s_-]?khoan)/i, paramKey: 'LOGIN_NAME' },
+  { pattern: /(?:cccd|cmnd|passport|ho[\s_-]?chieu|can[\s_-]?cuoc|national[\s_-]?id)/i, paramKey: 'NATIONAL_ID' },
+  { pattern: /(?:birth|\bbday|\bdob\b|ngay[\s_-]?sinh)/i, paramKey: 'BIRTH_DATE' },
+  { pattern: /(?:address|dia[\s_-]?chi|street|postal|\bzip\b)/i, paramKey: 'ADDRESS' },
+  { pattern: /(?:(?:full|first|last|given|family)[\s_-]?name|\bho[\s_-]?(?:va[\s_-]?)?ten\b|^name$)/i, paramKey: 'FULL_NAME' }
+];
+
+const TEST_PARAMETER_PATTERN =
+  /^(?:PASSWORD|OTP_CODE|CARD_NUMBER|CARD_CVV|CARD_EXP|SECRET_TOKEN|SENSITIVE_INPUT|EMAIL|PHONE|LOGIN_NAME|NATIONAL_ID|BIRTH_DATE|ADDRESS|FULL_NAME|INPUT)(?:_[1-9]\d{0,2})?$/;
+
+/** Only these names may become parameters, and environment variables in exported files. */
+export function isTestParameter(key: string): boolean {
+  return TEST_PARAMETER_PATTERN.test(key);
+}
+
+export function detectPersonalParamKey(hint: SensitiveFieldHint): string | null {
+  const meta = [hint.type, hint.autocomplete, hint.name, hint.id, hint.testId, hint.label].filter(Boolean) as string[];
+  for (const rule of PERSONAL_RULES) {
+    if (meta.some((item) => rule.pattern.test(stripDiacritics(item)))) return rule.paramKey;
+  }
+  return null;
+}
+
 function stripDiacritics(input: string): string {
   return input
     .normalize('NFD')
@@ -75,6 +102,9 @@ const SENSITIVE_HEADERS = new Set([
 
 const JWT_PATTERN = /\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g;
 const BEARER_PATTERN = /\b(Bearer)\s+[A-Za-z0-9._~+/=-]+/gi;
+const EMAIL_PATTERN =
+  /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9-]{1,63}(?:\.[A-Za-z0-9-]{1,63}){1,8}/g;
+const PHONE_PATTERN = /(?<![\d.])(?:\+84|0)[ .-]?[35789](?:[ .-]?\d){8}(?!\d)/g;
 const CARD_CANDIDATE_PATTERN = /(?<!\d)(?:\d[ -]?){12,18}\d(?!\d)/g;
 
 export function isSensitiveHeaderName(headerName: string): boolean {
@@ -173,6 +203,14 @@ export function redactSensitiveText(text: string): RedactResult {
     return REDACTED;
   });
 
+  for (const [pattern, key] of [[EMAIL_PATTERN, 'EMAIL'], [PHONE_PATTERN, 'PHONE']] as const) {
+    next = next.replace(pattern, () => {
+      redacted = true;
+      detectedParamKey ??= key;
+      return REDACTED;
+    });
+  }
+
   if (detectedParamKey !== undefined) {
     return { value: next, redacted, detectedParamKey };
   }
@@ -270,6 +308,7 @@ export function sanitizeActionEvent(event: RawActionEvent): RawActionEvent {
       return result;
     }
     result.value = event.value;
+    if (event.isMasked === false) result.isMasked = false;
   } else if (typeof event.value === 'boolean') {
     result.value = event.value;
   }

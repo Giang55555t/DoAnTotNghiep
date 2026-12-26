@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   REDACTED,
+  detectPersonalParamKey,
   detectSensitiveParamKey,
   hasSensitiveUrlContent,
   isSensitiveHeaderName,
+  isTestParameter,
   isValidLuhn,
   redactSensitiveText,
   sanitizeActionEvent,
@@ -113,5 +115,26 @@ describe('masking', () => {
     });
     expect(errEvent.url).not.toContain('leak');
     expect(errEvent.message).not.toContain('tok_12345');
+  });
+
+  it('redacts contact details in free text without touching ordinary numbers', () => {
+    expect(redactSensitiveText('Email a.b+c@mail.example.com đã tồn tại').value).toBe(`Email ${REDACTED} đã tồn tại`);
+    for (const phone of ['0912345678', '+84 912 345 678', '091.234.5678']) {
+      expect(redactSensitiveText('Gọi ' + phone)).toMatchObject({ value: 'Gọi ' + REDACTED, detectedParamKey: 'PHONE' });
+    }
+    for (const text of ['Đơn 1765780001000', '177000', 'v1.0.912345678', 'p1@2x']) {
+      expect(redactSensitiveText(text).redacted).toBe(false);
+    }
+    const started = performance.now();
+    redactSensitiveText('a'.repeat(1_000_000));
+    expect(performance.now() - started).toBeLessThan(1000);
+  });
+
+  it('names personal fields and accepts only known parameter names', () => {
+    const names = ['Họ và tên', 'Địa chỉ nhận hàng', 'Số điện thoại', 'Tên đăng nhập', 'Ngày sinh', 'Mã giảm giá'];
+    expect(names.map((label) => detectPersonalParamKey({ label })))
+      .toEqual(['FULL_NAME', 'ADDRESS', 'PHONE', 'LOGIN_NAME', 'BIRTH_DATE', null]);
+    for (const key of ['PASSWORD', 'INPUT_2']) expect(isTestParameter(key)).toBe(true);
+    for (const key of ['PATH', 'PASSWORD_X', 'INPUT_0', 'INPUT_2;x']) expect(isTestParameter(key)).toBe(false);
   });
 });

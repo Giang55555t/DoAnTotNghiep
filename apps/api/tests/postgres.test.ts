@@ -90,3 +90,32 @@ it.skipIf(!url)('persists one masked JSONB payload on concurrent HTTP retries an
     if (inserted) await cleanupSession(session.sessionId);
   }
 }, 20000);
+
+it.skipIf(!url)('searches, expires and deletes PostgreSQL sessions', async () => {
+  const store = new PostgresStore(url!);
+  // A unique project keeps this test independent of other rows.
+  const projectId = 'p_' + randomUUID();
+  const sessions = [1.5, 3, 2].map(startedAt => ({ ...recording(), projectId, startedAt }));
+  try {
+    await store.ping();
+    const before = await store.size();
+    for (const session of sessions) await store.insert(session);
+    expect(await store.size()).toBeGreaterThan(before);
+    const page = await store.summaries({ limit: 2, offset: 0, query: projectId });
+    expect(page.total).toBe(3);
+    expect(page.items.map(item => item.startedAt)).toEqual([3, 2]);
+    expect(page.items[0]).toMatchObject({ sessionId: sessions[1]!.sessionId, events: 1, errors: 0 });
+    // Wildcards in a search are ordinary characters.
+    expect((await store.summaries({ limit: 2, offset: 0, query: projectId.replace('_', '%') })).total).toBe(0);
+    const ids = sessions.map(s => s.sessionId);
+    expect(await store.expired(new Date(Date.now() - 86_400_000))).not.toEqual(expect.arrayContaining([ids[0]]));
+    expect(await store.expired(new Date(Date.now() + 86_400_000))).toEqual(expect.arrayContaining(ids));
+    expect([await store.delete(ids[0]!), await store.delete(ids[0]!)]).toEqual([true, false]);
+    // Deleting must free quota at once, without waiting for a vacuum.
+    for (const id of ids) await store.delete(id);
+    expect(await store.size()).toBe(before);
+  } finally {
+    for (const session of sessions) await store.delete(session.sessionId);
+    await store.close();
+  }
+}, 20000);

@@ -37,6 +37,11 @@ Mỗi lần chạy lại tạo cửa hàng và trình duyệt riêng. Trạng th
 - Đợt đo ba vòng trên bốn mã lỗi tạo 12 tệp cho mỗi công cụ. Recorder và Playwright Codegen cùng tái hiện 12/12 lượt và đạt 12/12 lượt trên bản sửa. Recorder khớp 63/63 bước chuẩn, gồm các bước điều hướng.
 - [Báo cáo](experiments/2026-12-22T12-10-50-534Z/README.md) kèm [dữ liệu gốc](experiments/2026-12-22T12-10-50-534Z/raw.json) và [CSV](experiments/2026-12-22T12-10-50-534Z/runs.csv). Mẫu hiện chỉ gồm bốn lỗi tạo sẵn trên một ứng dụng, chạy bằng Chromium.
 
+## Kết quả ngày 26/12/2026
+
+- Bổ sung `expect` trong mã sinh ra, môi trường chạy lại cấu hình được, đăng nhập theo ba vai trò, thời hạn lưu dữ liệu, sửa mã có phiên bản và gói Docker. Chi tiết trong [bảng đối chiếu BRD](DOI_CHIEU_BRD.md).
+- KPI-04 có [quy trình và công cụ đo](kpi04/README.md), chưa có số liệu.
+
 ## Các mốc tiếp theo
 
 1. Đối chiếu từng yêu cầu BRD với mã nguồn và kết quả kiểm thử, cập nhật sơ đồ kiến trúc, kịch bản bảo vệ và phần giới hạn.

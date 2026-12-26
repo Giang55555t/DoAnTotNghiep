@@ -10,4 +10,5 @@ test("Replay s1", async ({ page }) => {
   await page.locator("#remember").setChecked(false);
   await page.getByRole("button", { name: "Pay", exact: true }).click();
   await page.goto("http://localhost:3000/orders");
+  // TODO: bổ sung expect cho kết quả nghiệp vụ mong đợi
 });

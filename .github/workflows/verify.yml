@@ -28,3 +28,16 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      POSTGRES_PASSWORD: ci_only_password
+      INGEST_KEY: ci-only-ingest-key
+      ADMIN_PASSWORD: ci-only-admin-password
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait --wait-timeout 180
+      - run: curl --fail --silent http://127.0.0.1:4000/api/ready
+      - if: failure()
+        run: docker compose logs

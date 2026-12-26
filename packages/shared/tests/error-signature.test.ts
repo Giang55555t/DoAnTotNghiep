@@ -146,4 +146,24 @@ describe('error-signature', () => {
     expect(fixed.regressionStatus).toBe('fixed');
     expect(fixed.summary).toBe('no_error_observed');
   });
+
+  it('does not confuse a side error with the investigated error', () => {
+    const seen = (url: string, httpStatus: number) =>
+      ({ kind: 'network_error', url, httpStatus, httpMethod: 'GET', message: 'HTTP' }) as const;
+    const build = (url: string, status: number) =>
+      buildErrorSignature({ ...seen(url, status), errorId: url, sessionId: 's', seq: 1, ts: 1 });
+    const ad = build('/api/ads', 404);
+    const pay = build('/api/pay', 500);
+    const run = (mode: 'reproduce' | 'regression', observedErrors: ReturnType<typeof seen>[], primary?: typeof pay) =>
+      classifyRunOutcome({ mode, signatures: [ad, pay, ad], observedErrors, ...(primary && { primary }) });
+    const both = [seen('/api/ads', 404), seen('/api/pay', 500)];
+
+    expect(run('reproduce', both)).toMatchObject({ reproductionStatus: 'reproduced', summary: expect.stringContaining('2/2') });
+    expect(run('reproduce', both.slice(0, 1))).toMatchObject({ reproductionStatus: 'inconclusive', summary: expect.stringContaining('1/2') });
+    expect(run('regression', both.slice(0, 1)).regressionStatus).toBe('inconclusive');
+    expect(run('reproduce', both.slice(1), pay)).toMatchObject({ reproductionStatus: 'reproduced', matchedSignature: pay });
+    expect(run('reproduce', both.slice(0, 1), pay).reproductionStatus).toBe('different_error');
+    expect(run('regression', both.slice(0, 1), pay).regressionStatus).toBe('fixed');
+    expect(run('regression', [both[0]!, seen('/api/other', 500)], pay).regressionStatus).toBe('different_error');
+  });
 });

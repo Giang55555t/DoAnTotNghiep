@@ -94,24 +94,25 @@ function parseMode(value: unknown): ShopMode | undefined {
 export function createDemoShopServer(initialMode: ShopMode = 'buggy'): {
   server: Server;
   store: DemoShopStore;
-  setRecorderEndpoints: (endpoints: {api: string; web: string}) => void;
+  setRecorderEndpoints: (endpoints: {api: string; web: string; ingestKey?: string}) => void;
 } {
   let controls = '';
-  function setRecorderEndpoints({api, web}: {api: string; web: string}) {
+  function setRecorderEndpoints({api, web, ingestKey = ''}: {api: string; web: string; ingestKey?: string}) {
+    const escape = (text: string) => text.replace(/[&"<>]/g, ch => `&#${ch.charCodeAt(0)};`);
     controls = `<aside data-recorder-ignore class="record-bar">
-      <button id="record" data-endpoint="${api}/api/sessions" data-version="${DEMO_APP_VERSION}">Bắt đầu ghi</button>
+      <button id="record" data-endpoint="${escape(api)}/api/sessions" data-key="${escape(ingestKey)}" data-version="${DEMO_APP_VERSION}">Bắt đầu ghi</button>
       <span id="record-status" role="status"></span>
-      <a id="sessions" href="${web}/">Xem phiên ghi</a>
+      <a id="sessions" href="${escape(web)}/">Xem phiên ghi</a>
     </aside><script src="/assets/sdk.js"></script><script src="/assets/record.js"></script>`;
   }
   const store = new DemoShopStore(initialMode);
 
   const server = createServer(async (req, res) => {
     const method = req.method ?? 'GET';
-    const parsedUrl = new URL(req.url ?? '/', 'http://127.0.0.1');
-    const pathname = parsedUrl.pathname;
 
     try {
+      const parsedUrl = new URL(req.url ?? '/', 'http://127.0.0.1');
+      const pathname = parsedUrl.pathname;
       if (method === 'GET' && pathname === '/health') {
         sendJson(res, 200, { ok: true, mode: store.getMode(), version: DEMO_APP_VERSION });
         return;
@@ -279,7 +280,7 @@ export function createDemoShopServer(initialMode: ShopMode = 'buggy'): {
 
         if (PAGE_ROUTES.has(pathname)) {
           res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-          res.end(HTML_PAGE.replace('<!-- recorder -->', controls));
+          res.end(HTML_PAGE.replace('<!-- recorder -->', () => controls));
           return;
         }
       }

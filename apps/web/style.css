@@ -34,3 +34,15 @@ fieldset input:focus{outline:2px solid #006a60}
 .business-checks li{border-radius:8px;padding:10px 14px;margin:6px 0}
 .business-checks .passed{background:#e2f6ef;color:#00584e}
 .business-checks .failed{background:#fff2ee;color:#923622}
+.nav{background:none;padding:6px 10px}
+.nav[aria-current=true]{background:#29405f}
+.danger{background:#a53320}
+.hint{color:#536275;font-size:14px}
+.single{display:block;max-width:640px}
+.stack{display:grid;gap:14px}
+.stack label{font-weight:600}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #abb8c9;border-radius:6px;background:white;color:inherit}
+.stack input,.stack select,aside input{display:block;width:100%;margin-top:4px}
+input:focus,select:focus,textarea:focus{outline:2px solid #006a60}
+textarea{width:100%;min-height:420px;font:14px/1.7 ui-monospace,Consolas,monospace;resize:vertical}
+section select{max-width:100%}

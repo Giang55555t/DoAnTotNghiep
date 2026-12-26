@@ -3,13 +3,15 @@ import {
   validateRecordedSession, findSensitiveLeaksInSession,
   type ObservedError, type RecordedSession
 } from '@bug-repro/shared';
-import { readAction, type Action } from './actions.js';
+import { observeActions, type Action, type ActionOptions } from './actions.js';
 import { observeNetwork, upload } from './network.js';
 
-export interface RecorderOptions {
+export interface RecorderOptions extends ActionOptions {
   projectId?: string;
   appVersion?: string;
   endpoint?: string;
+  /** Sent as X-Ingest-Key. It is visible to visitors and must only allow uploads. */
+  ingestKey?: string;
   /** Opt in to tab-scoped recovery. Use a separate key per project and endpoint. */
   recoveryKey?: string;
   onRecoveryError?: () => void;
@@ -56,8 +58,10 @@ export function startRecording(options: RecorderOptions = {}) {
 }
 
 function createRecorder(options: RecorderOptions, previous?: RecordedSession) {
-  const { endpoint, projectId = 'demo-shop', appVersion = '0.1.0', recoveryKey } = options;
+  const { endpoint, projectId = 'demo-shop', appVersion = '0.1.0', recoveryKey, ingestKey } = options;
   if (active) throw new Error('Recording already in progress');
+  // An invalid selector must fail here instead of losing values later.
+  if (options.recordValues) document.querySelector(options.recordValues);
   const controller = new AbortController();
   const signal = controller.signal;
   const sessionId = previous?.sessionId ?? crypto.randomUUID();
@@ -85,7 +89,10 @@ function createRecorder(options: RecorderOptions, previous?: RecordedSession) {
   }
   let seq = Math.max(session.events.at(-1)?.seq ?? 0, session.errors.at(-1)?.seq ?? 0);
   const latest = () => session.events.at(-1)?.eventId;
+  let flush = () => {};
   function record(action: Action) {
+    const last = session.events.at(-1);
+    if (action.type === 'unsupported' && last?.type === 'unsupported' && last.note === action.note) return;
     session.events.push(sanitizeActionEvent({
       ...action, eventId: crypto.randomUUID(), sessionId, seq: ++seq, ts: Date.now(), url: safeUrl(location.href)
     }));
@@ -103,12 +110,7 @@ function createRecorder(options: RecorderOptions, previous?: RecordedSession) {
     // An interrupted upload must retry the original payload without adding new events.
     controller.abort();
   } else {
-    for (const type of ['click', 'change']) {
-      document.addEventListener(type, event => {
-        const action = readAction(event);
-        if (action) record(action);
-      }, { capture: true, signal });
-    }
+    flush = observeActions(signal, record, options);
 
     function navigate(note: string) {
       if (!signal.aborted) record({ type: 'navigate', candidates: [], note });
@@ -144,12 +146,13 @@ function createRecorder(options: RecorderOptions, previous?: RecordedSession) {
   function stop(): Promise<RecordedSession> {
     if (pending) return pending;
     if (!signal.aborted) {
+      flush();
       controller.abort();
       active = false;
       session.endedAt = Date.now();
       persist();
     }
-    pending = (endpoint ? upload(endpoint, JSON.stringify(session)) : Promise.resolve())
+    pending = (endpoint ? upload(endpoint, JSON.stringify(session), ingestKey) : Promise.resolve())
       .then(() => {
         clearCheckpoint();
         return session;

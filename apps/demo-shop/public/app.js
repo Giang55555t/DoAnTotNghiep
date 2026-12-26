@@ -133,6 +133,7 @@ function renderProductsPage() {
             id="search-input"
             data-testid="search-input"
             type="search"
+            data-repro-record
             placeholder="Nhập tên sản phẩm..."
             value="${escapeHtml(state.searchQuery)}"
           />
@@ -209,6 +210,7 @@ function renderCartPage() {
             <input
               id="coupon-input"
               name="coupon"
+              data-repro-record
               type="text"
               placeholder="Ví dụ: SALE10 hoặc SAVE20"
               value="${escapeHtml(state.cart.couponCode || '')}"

@@ -1,4 +1,4 @@
-export type ActionType = 'click' | 'fill' | 'select' | 'check' | 'navigate';
+export type ActionType = 'click' | 'fill' | 'select' | 'check' | 'press' | 'navigate';
 export type EventType = ActionType | 'unsupported';
 
 export type ErrorKind =
@@ -26,6 +26,7 @@ export interface RawActionEvent {
   url: string;
   candidates: LocatorCandidate[];
   value?: string | boolean;
+  /** false states that the page owner allowed this typed value to be stored. */
   isMasked?: boolean;
   paramKey?: string;
   note?: string;
@@ -96,6 +97,7 @@ export interface SessionIr {
   sessionId: string;
   appVersion: string;
   startUrl: string;
+  viewport?: Viewport;
   requiredParams: string[];
   steps: IrStep[];
   errorSignatures: ErrorSignature[];
@@ -126,6 +128,8 @@ export interface ObservedError {
 export interface RunClassificationInput {
   mode: RunMode;
   signatures: ErrorSignature[];
+  /** The error a person marked as the one being investigated. */
+  primary?: ErrorSignature;
   observedErrors: ObservedError[];
   executionError?: string;
   missingParams?: string[];

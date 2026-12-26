@@ -15,14 +15,15 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "vitest run",
     "test:watch": "vitest",
-    "pretest": "npm run build -w @bug-repro/shared",
+    "pretest": "npm run build",
     "pretypecheck": "npm run build -w @bug-repro/shared",
     "start": "npm run build && node scripts/serve.mjs",
-    "verify": "npm run build && npm run typecheck && npm test && node scripts/e2e.mjs",
+    "verify": "npm run build && node scripts/verify.mjs",
     "demo": "playwright install chromium && npm run build && node scripts/serve.mjs --sample",
     "setup": "npm ci && npm run demo",
     "test:postgres": "node scripts/postgres-test.mjs",
     "verify:postgres": "node scripts/postgres-test.mjs --verify",
+    "kpi04": "node scripts/kpi04.mjs",
     "experiment": "npm run build && node scripts/experiments/run.mjs"
   },
   "devDependencies": {

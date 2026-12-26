@@ -1,0 +1,11 @@
+{$WEB_DOMAIN} {
+	reverse_proxy app:3100
+}
+
+{$API_DOMAIN} {
+	reverse_proxy app:4000
+}
+
+{$SHOP_DOMAIN} {
+	reverse_proxy app:3000
+}

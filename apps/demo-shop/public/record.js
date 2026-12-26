@@ -4,6 +4,7 @@ const sessionsLink = document.querySelector('#sessions');
 let recoveryUnavailable = false;
 const options = {
   endpoint: recordButton.dataset.endpoint,
+  ingestKey: recordButton.dataset.key || undefined,
   projectId: 'demo-shop',
   appVersion: recordButton.dataset.version,
   recoveryKey: 'bug-repro:demo-shop:v1',

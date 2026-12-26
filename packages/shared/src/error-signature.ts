@@ -79,6 +79,12 @@ export function buildErrorSignature(
   return signature;
 }
 
+/** Identity of a signature within a session. The step may move, so it is not part of it. */
+export function signatureKey(signature: ErrorSignature): string {
+  const { kind, httpStatus = null, httpMethod = null, urlPattern, messagePattern } = signature;
+  return JSON.stringify([kind, httpStatus, httpMethod, urlPattern, messagePattern]);
+}
+
 export interface MatchSignatureOptions {
   matchHttpClassFallback?: boolean;
 }
@@ -176,21 +182,36 @@ export function classifyRunOutcome(input: RunClassificationInput): RunClassifica
     return result;
   }
 
-  for (const signature of input.signatures) {
-    const matched = input.observedErrors.some((observed) =>
-      matchErrorSignature(signature, observed)
-    );
-    if (matched) {
-      const result: RunClassificationResult = {
-        reproductionStatus: 'reproduced',
-        matchedSignature: signature,
-        summary: `Khớp dấu hiệu lỗi gốc (${signature.kind})`
-      };
-      if (isRegression) {
-        result.regressionStatus = 'still_reproducing';
-      }
-      return result;
+  const signatures = [...new Map(input.signatures.map((item) => [signatureKey(item), item])).values()];
+  const matched = signatures.filter((signature) =>
+    input.observedErrors.some((observed) => matchErrorSignature(signature, observed))
+  );
+  const primaryKey = input.primary && signatureKey(input.primary);
+  const primary = signatures.find((signature) => signatureKey(signature) === primaryKey);
+  const count = `${matched.length}/${signatures.length} lỗi`;
+
+  // A session can contain unrelated errors. Seeing one of them again proves nothing about the others.
+  if (primary ? matched.includes(primary) : matched.length === signatures.length) {
+    const signature = primary ?? matched[0]!;
+    const result: RunClassificationResult = {
+      reproductionStatus: 'reproduced',
+      matchedSignature: signature,
+      summary: `Khớp dấu hiệu lỗi gốc (${signature.kind})${signatures.length > 1 ? ` · ${count}` : ''}`
+    };
+    if (isRegression) {
+      result.regressionStatus = 'still_reproducing';
     }
+    return result;
+  }
+  if (matched.length > 0 && !primary) {
+    const result: RunClassificationResult = {
+      reproductionStatus: 'inconclusive',
+      summary: `Chỉ gặp lại ${count} của phiên gốc. Hãy chọn lỗi chính rồi chạy lại.`
+    };
+    if (isRegression) {
+      result.regressionStatus = 'inconclusive';
+    }
+    return result;
   }
 
   if (input.executionError !== undefined && input.executionError.trim().length > 0) {
@@ -200,6 +221,20 @@ export function classifyRunOutcome(input: RunClassificationInput): RunClassifica
     };
     if (isRegression) {
       result.regressionStatus = 'different_error';
+    }
+    return result;
+  }
+
+  const unknown = input.observedErrors.some((observed) =>
+    !signatures.some((signature) => matchErrorSignature(signature, observed))
+  );
+  if (matched.length > 0 && !unknown) {
+    const result: RunClassificationResult = {
+      reproductionStatus: 'different_error',
+      summary: `Không gặp lỗi chính, chỉ còn lỗi phụ của phiên gốc (${count})`
+    };
+    if (isRegression) {
+      result.regressionStatus = 'fixed';
     }
     return result;
   }

@@ -43,7 +43,7 @@ async function capture(scenario, row) {
     const session = await (await fetch(app.api+'/api/sessions/'+id)).json();
     const started = performance.now();
     const ir = normalizeSession(session);
-    const source = generateSpec(ir, {allowedOrigins:[app.shop]});
+    const source = generateSpec(ir, {allowedOrigins:[app.shop], assertions:false});
     row.generateMs = Number((performance.now()-started).toFixed(3));
     row.steps = compareSteps(scenario.expected,ir);
     row.leaks = findSensitiveLeaksInSession(session).length;
