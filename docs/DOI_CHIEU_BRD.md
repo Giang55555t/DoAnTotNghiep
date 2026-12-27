@@ -1,6 +1,6 @@
 # Đối chiếu yêu cầu BRD
 
-Cập nhật ngày 26/12/2026, theo mã nguồn trên nhánh `feat/production`. Báo cáo ngày 22/12 giữ nguyên để phản ánh mốc trước đó.
+Cập nhật ngày 27/12/2026, theo mã nguồn trên nhánh `feat/production`. Báo cáo ngày 22/12 giữ nguyên để phản ánh mốc trước đó.
 
 | Mã | Mức | Trạng thái | Bằng chứng |
 | --- | :---: | --- | --- |
@@ -18,7 +18,7 @@ Cập nhật ngày 26/12/2026, theo mã nguồn trên nhánh `feat/production`. 
 | BR-14 | S | Đạt | Ba vai trò, máy chủ kiểm tra quyền. Chưa phân quyền theo dự án |
 | BR-15 | M | Đạt | Danh sách địa chỉ, giới hạn thời gian, không chạy mã đã sửa |
 | BR-16 | S | Đạt | `RETENTION_DAYS`. Mặc định tắt khi chạy cục bộ, 30 ngày khi dùng Docker |
-| BR-17 | M | **Một phần** | Đã đo KPI-01, 02, 03, 05. [KPI-04](kpi04/README.md) có quy trình và công cụ, chưa có số liệu |
+| BR-17 | M | **Một phần** | Đã đo KPI-01, 02, 03, 05, [đợt mới nhất ngày 27/12](experiments/2026-12-27T04-09-08-962Z/README.md). [KPI-04](kpi04/README.md) có quy trình và công cụ, chưa có số liệu |
 
 ## Yêu cầu phi chức năng
 
@@ -43,8 +43,7 @@ Thực nghiệm so sánh với Playwright Codegen dùng mã **không có** `expe
 
 ## Còn lại trước khi nghiệm thu
 
-1. Chạy lại đợt thực nghiệm chính thức, vì bộ ghi và cách kết luận đã thay đổi sau ngày 22/12.
-2. Đo KPI-04 với người tham gia thật.
-3. Thống nhất các ngưỡng KPI với giảng viên hướng dẫn. BRD đang ghi là đề xuất.
-4. Đánh giá thêm trên ứng dụng khác. Số liệu hiện có đến từ bốn lỗi tạo sẵn trên một ứng dụng.
-5. Đối chiếu quy định bảo vệ dữ liệu cá nhân hiện hành (NFR-02) trước khi ghi phiên của người dùng thật.
+1. Đo KPI-04 với người tham gia thật.
+2. Thống nhất các ngưỡng KPI với giảng viên hướng dẫn. BRD đang ghi là đề xuất.
+3. Đánh giá thêm trên ứng dụng khác. Số liệu hiện có đến từ bốn lỗi tạo sẵn trên một ứng dụng.
+4. Đối chiếu quy định bảo vệ dữ liệu cá nhân hiện hành (NFR-02) trước khi ghi phiên của người dùng thật.

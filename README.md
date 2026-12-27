@@ -42,7 +42,7 @@ Chi tiết mỗi lần chạy hiển thị kết quả kiểm tra mã giảm gi�
 
 `npm run experiment` chạy độc lập trên cổng tạm, ghi lại bốn tình huống bằng SDK và trình ghi của Playwright rồi chạy tệp sinh ra trên cả hai bản Demo Shop. Mặc định có ba vòng. Có thể chọn từ 1 đến 30 vòng bằng `npm run experiment -- 5`. Sau khi hoàn tất, mỗi đợt có thư mục riêng trong `docs/experiments` chứa raw.json, runs.csv và README.md. Lệnh trả mã lỗi khi không đạt tiêu chí. Chỉ sử dụng dữ liệu giả lập vì Playwright Codegen có thể ghi nguyên nội dung ô nhập.
 
-[Báo cáo thực nghiệm ngày 22/12/2026](docs/experiments/2026-12-22T12-10-50-534Z/README.md)
+[Báo cáo thực nghiệm ngày 27/12/2026](docs/experiments/2026-12-27T04-09-08-962Z/README.md) · [Đợt trước, ngày 22/12/2026](docs/experiments/2026-12-22T12-10-50-534Z/README.md)
 
 ## Cấu trúc và dữ liệu
 

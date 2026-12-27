@@ -1,0 +1,990 @@
+{
+  "env": {
+    "startedAt": "2026-12-27T04:09:08.962Z",
+    "repeats": 3,
+    "platform": "win32",
+    "release": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.19.0",
+    "playwright": "1.64.1",
+    "chromium": "156.0.8078.4",
+    "typescript": "5.9.3",
+    "shop": "1.0.0-demo",
+    "workers": 1,
+    "viewport": "1280x720",
+    "headless": true
+  },
+  "finishedAt": "2026-12-27T04:09:59.530Z",
+  "summary": {
+    "recorder": {
+      "files": 12,
+      "valid": 12,
+      "reproduced": 12,
+      "fixed": 12,
+      "locatorTimeouts": 0,
+      "times": 24,
+      "medianMs": 180,
+      "matched": 63,
+      "denominator": 63,
+      "actions": 42,
+      "ambiguous": 0
+    },
+    "codegen": {
+      "files": 12,
+      "valid": 12,
+      "reproduced": 12,
+      "fixed": 12,
+      "locatorTimeouts": 0,
+      "times": 24,
+      "medianMs": 198,
+      "matched": 0,
+      "denominator": 0,
+      "actions": 0,
+      "ambiguous": 0
+    }
+  },
+  "rows": [
+    {
+      "key": "1-BUG-01-recorder",
+      "round": 1,
+      "id": "BUG-01",
+      "method": "recorder",
+      "generateMs": 2.413,
+      "steps": {
+        "matched": 11,
+        "expected": 11,
+        "recorded": 11,
+        "denominator": 11,
+        "actions": 8,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 461,
+        "events": [
+          "sale10-ok",
+          "checkout-500"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 444,
+        "events": [
+          "sale10-ok",
+          "order-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": true
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "1-BUG-01-codegen",
+      "round": 1,
+      "id": "BUG-01",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 896,
+        "events": [
+          "sale10-ok",
+          "checkout-500"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 478,
+        "events": [
+          "sale10-ok",
+          "order-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": true
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "1-BUG-02-recorder",
+      "round": 1,
+      "id": "BUG-02",
+      "method": "recorder",
+      "generateMs": 0.208,
+      "steps": {
+        "matched": 2,
+        "expected": 2,
+        "recorded": 2,
+        "denominator": 2,
+        "actions": 1,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 131,
+        "events": [
+          "promo-type-error"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 115,
+        "events": [],
+        "flags": {
+          "promo": true,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "1-BUG-02-codegen",
+      "round": 1,
+      "id": "BUG-02",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 127,
+        "events": [
+          "promo-type-error"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 122,
+        "events": [],
+        "flags": {
+          "promo": true,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "1-BUG-03-recorder",
+      "round": 1,
+      "id": "BUG-03",
+      "method": "recorder",
+      "generateMs": 0.329,
+      "steps": {
+        "matched": 2,
+        "expected": 2,
+        "recorded": 2,
+        "denominator": 2,
+        "actions": 1,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 135,
+        "events": [
+          "stock-rejected"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 116,
+        "events": [],
+        "flags": {
+          "promo": false,
+          "stock": true,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "1-BUG-03-codegen",
+      "round": 1,
+      "id": "BUG-03",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 121,
+        "events": [
+          "stock-rejected"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 117,
+        "events": [],
+        "flags": {
+          "promo": false,
+          "stock": true,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "1-BUG-04-recorder",
+      "round": 1,
+      "id": "BUG-04",
+      "method": "recorder",
+      "generateMs": 0.333,
+      "steps": {
+        "matched": 6,
+        "expected": 6,
+        "recorded": 6,
+        "denominator": 6,
+        "actions": 4,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 232,
+        "events": [
+          "coupon-400",
+          "invalid-save20"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 233,
+        "events": [
+          "save20-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "1-BUG-04-codegen",
+      "round": 1,
+      "id": "BUG-04",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 276,
+        "events": [
+          "coupon-400",
+          "invalid-save20"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 299,
+        "events": [
+          "save20-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-01-codegen",
+      "round": 2,
+      "id": "BUG-01",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 467,
+        "events": [
+          "sale10-ok",
+          "checkout-500"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 490,
+        "events": [
+          "sale10-ok",
+          "order-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": true
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-01-recorder",
+      "round": 2,
+      "id": "BUG-01",
+      "method": "recorder",
+      "generateMs": 0.385,
+      "steps": {
+        "matched": 11,
+        "expected": 11,
+        "recorded": 11,
+        "denominator": 11,
+        "actions": 8,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 439,
+        "events": [
+          "sale10-ok",
+          "checkout-500"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 409,
+        "events": [
+          "sale10-ok",
+          "order-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": true
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-02-codegen",
+      "round": 2,
+      "id": "BUG-02",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 126,
+        "events": [
+          "promo-type-error"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 123,
+        "events": [],
+        "flags": {
+          "promo": true,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-02-recorder",
+      "round": 2,
+      "id": "BUG-02",
+      "method": "recorder",
+      "generateMs": 0.184,
+      "steps": {
+        "matched": 2,
+        "expected": 2,
+        "recorded": 2,
+        "denominator": 2,
+        "actions": 1,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 113,
+        "events": [
+          "promo-type-error"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 130,
+        "events": [],
+        "flags": {
+          "promo": true,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-03-codegen",
+      "round": 2,
+      "id": "BUG-03",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 110,
+        "events": [
+          "stock-rejected"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 115,
+        "events": [],
+        "flags": {
+          "promo": false,
+          "stock": true,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-03-recorder",
+      "round": 2,
+      "id": "BUG-03",
+      "method": "recorder",
+      "generateMs": 0.164,
+      "steps": {
+        "matched": 2,
+        "expected": 2,
+        "recorded": 2,
+        "denominator": 2,
+        "actions": 1,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 117,
+        "events": [
+          "stock-rejected"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 116,
+        "events": [],
+        "flags": {
+          "promo": false,
+          "stock": true,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-04-codegen",
+      "round": 2,
+      "id": "BUG-04",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 273,
+        "events": [
+          "coupon-400",
+          "invalid-save20"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 293,
+        "events": [
+          "save20-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "2-BUG-04-recorder",
+      "round": 2,
+      "id": "BUG-04",
+      "method": "recorder",
+      "generateMs": 0.257,
+      "steps": {
+        "matched": 6,
+        "expected": 6,
+        "recorded": 6,
+        "denominator": 6,
+        "actions": 4,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 235,
+        "events": [
+          "coupon-400",
+          "invalid-save20"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 233,
+        "events": [
+          "save20-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-01-recorder",
+      "round": 3,
+      "id": "BUG-01",
+      "method": "recorder",
+      "generateMs": 0.332,
+      "steps": {
+        "matched": 11,
+        "expected": 11,
+        "recorded": 11,
+        "denominator": 11,
+        "actions": 8,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 427,
+        "events": [
+          "sale10-ok",
+          "checkout-500"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 418,
+        "events": [
+          "sale10-ok",
+          "order-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": true
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-01-codegen",
+      "round": 3,
+      "id": "BUG-01",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 479,
+        "events": [
+          "sale10-ok",
+          "checkout-500"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 443,
+        "events": [
+          "sale10-ok",
+          "order-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": true
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-02-recorder",
+      "round": 3,
+      "id": "BUG-02",
+      "method": "recorder",
+      "generateMs": 0.146,
+      "steps": {
+        "matched": 2,
+        "expected": 2,
+        "recorded": 2,
+        "denominator": 2,
+        "actions": 1,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 123,
+        "events": [
+          "promo-type-error"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 122,
+        "events": [],
+        "flags": {
+          "promo": true,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-02-codegen",
+      "round": 3,
+      "id": "BUG-02",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 132,
+        "events": [
+          "promo-type-error"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 126,
+        "events": [],
+        "flags": {
+          "promo": true,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-03-recorder",
+      "round": 3,
+      "id": "BUG-03",
+      "method": "recorder",
+      "generateMs": 0.129,
+      "steps": {
+        "matched": 2,
+        "expected": 2,
+        "recorded": 2,
+        "denominator": 2,
+        "actions": 1,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 113,
+        "events": [
+          "stock-rejected"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 115,
+        "events": [],
+        "flags": {
+          "promo": false,
+          "stock": true,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-03-codegen",
+      "round": 3,
+      "id": "BUG-03",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 113,
+        "events": [
+          "stock-rejected"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 114,
+        "events": [],
+        "flags": {
+          "promo": false,
+          "stock": true,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-04-recorder",
+      "round": 3,
+      "id": "BUG-04",
+      "method": "recorder",
+      "generateMs": 0.192,
+      "steps": {
+        "matched": 6,
+        "expected": 6,
+        "recorded": 6,
+        "denominator": 6,
+        "actions": 4,
+        "ambiguous": 0
+      },
+      "leaks": 0,
+      "recordedSignature": true,
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 233,
+        "events": [
+          "coupon-400",
+          "invalid-save20"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 225,
+        "events": [
+          "save20-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    },
+    {
+      "key": "3-BUG-04-codegen",
+      "round": 3,
+      "id": "BUG-04",
+      "method": "codegen",
+      "compiles": true,
+      "diagnostics": [],
+      "buggy": {
+        "durationMs": 269,
+        "events": [
+          "coupon-400",
+          "invalid-save20"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      },
+      "fixed": {
+        "durationMs": 264,
+        "events": [
+          "save20-ok"
+        ],
+        "flags": {
+          "promo": false,
+          "stock": false,
+          "order": false
+        },
+        "completed": true,
+        "locatorTimeout": false
+      }
+    }
+  ]
+}

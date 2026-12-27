@@ -42,6 +42,13 @@ Mỗi lần chạy lại tạo cửa hàng và trình duyệt riêng. Trạng th
 - Bổ sung `expect` trong mã sinh ra, môi trường chạy lại cấu hình được, đăng nhập theo ba vai trò, thời hạn lưu dữ liệu, sửa mã có phiên bản và gói Docker. Chi tiết trong [bảng đối chiếu BRD](DOI_CHIEU_BRD.md).
 - KPI-04 có [quy trình và công cụ đo](kpi04/README.md), chưa có số liệu.
 
+## Kết quả ngày 27/12/2026
+
+- Chạy lại thực nghiệm ba vòng trên mã nguồn `571f916`, cùng kịch bản, cách chấm và môi trường với ngày 22/12. Recorder và Playwright Codegen cùng tái hiện 12/12 lượt và đạt 12/12 lượt trên bản sửa. Recorder khớp 63/63 bước chuẩn.
+- Trung vị thời gian chạy tệp là 180 ms với Recorder và 198 ms với Codegen. Đợt trước là 179 ms và 193,5 ms. Mẫu này chưa đủ để kết luận công cụ nào nhanh hơn.
+- Đợt đo cho thấy các thay đổi của bộ ghi không làm giảm kết quả trên bốn lỗi mẫu. Đợt đo không đánh giá `expect` tự sinh, lỗi chính, che dữ liệu hay các loại thao tác mới. Những phần đó chỉ có kiểm thử tự động.
+- [Báo cáo](experiments/2026-12-27T04-09-08-962Z/README.md) kèm [dữ liệu gốc](experiments/2026-12-27T04-09-08-962Z/raw.json) và [CSV](experiments/2026-12-27T04-09-08-962Z/runs.csv).
+
 ## Các mốc tiếp theo
 
 1. Đối chiếu từng yêu cầu BRD với mã nguồn và kết quả kiểm thử, cập nhật sơ đồ kiến trúc, kịch bản bảo vệ và phần giới hạn.
